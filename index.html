@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نظام العملاء والحسابات</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14284b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14284b"><meta name="color-scheme" content="light"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--navy:#14284b;--gold:#c9a24a;--green:#1f8a5b;--red:#c0392b;--bg:#f3f5f9;--card:#fff;--line:#e2e6ee;--mut:#6b7488}
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1c2433;font-size:15px}
@@ -58,6 +58,24 @@ nav a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-size:1
 .hero img{height:64px;width:64px;border-radius:16px;object-fit:cover;background:#fff;margin-bottom:6px}.hero h2{color:#fff;font-size:20px;margin:0}.hero .note{color:#cdd6ea}
 .inv{border-color:var(--navy);border-radius:10px}.inv img.lg{display:block;margin:0 auto 6px;height:70px}
 @media print{nav,#net{display:none!important}}
+
+:root{color-scheme:light}
+.ab{display:inline-flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:#eaf0fb;color:#1d3b72;text-decoration:none;box-shadow:0 1px 3px #0f23471f;flex:none}
+.ab svg{width:24px;height:24px;fill:currentColor}
+.ab.call{background:#e0f5ea;color:#17784d}.ab.wa{background:#d9f7e4;color:#0f8a43}.ab.edit{background:#fff1cf;color:#9a6c00}.ab.pr{background:#e6eaf8;color:#14284b}.ab.st{background:#e6eaf8;color:#1d3b72}
+.ci{background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px #0f23470f}
+.ci .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ci .nm{font-size:16px;font-weight:700;color:var(--navy);text-decoration:none;line-height:1.4}
+.ci .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.ci .acts{display:flex;gap:10px;margin-top:10px;justify-content:flex-start}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:700;background:#e9f7ef;color:#17784d}.chip.d{background:#fdecea;color:#c0392b}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.amts div{background:#f4f6fb;border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;color:var(--mut)}
+.amts b{display:block;font-size:14px;color:var(--navy);margin-top:2px}
+.ci.bad{border-color:#e8a29a;background:#fff7f6}
+.tag{font-size:12px;padding:3px 10px}
+.t-ok{background:#1f8a5b}.t-p{background:#d4a843}.t-no{background:#c0392b}
+@media(min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list .ci{margin:0}}
 </style></head><body>
 <header><a href="#/">🏠</a><h1><span id="lg"></span><span id="title">الرئيسية</span></h1><span id="net">متصل</span></header>
 <main id="app"></main><nav id="nav"><a href="#/" data-n="home"><i>🏠</i>الرئيسية</a><a href="#/customers" data-n="customers"><i>👥</i>العملاء</a><a href="#/invoices" data-n="invoices"><i>🧾</i>الفواتير</a><a href="#/safe" data-n="safe"><i>🏦</i>الخزنة</a><a href="#/reports" data-n="reports"><i>📊</i>التقارير</a></nav><div id="toast"></div>
@@ -103,6 +121,7 @@ function bindPeriod(cb){const m=$('#pm');m.value=P.mode;m.onchange=()=>{P.mode=m
 const V={};
 function route(){const h=(location.hash||'#/').slice(2).split('/');const n=h[0]||'home';const f=V[n]||V.home;$('#title').textContent=f.t;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===n));$('#lg').innerHTML=D.settings.logo?'<img class="lg" src="'+D.settings.logo+'">':'';$('#app').innerHTML='';f.r(h.slice(1).map(decodeURIComponent));window.scrollTo(0,0)}
 window.onhashchange=route;
+const IC={call:'<svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM8 11a1.2 1.2 0 110-2.4A1.2 1.2 0 018 11zm4 0a1.2 1.2 0 110-2.4A1.2 1.2 0 0112 11zm4 0a1.2 1.2 0 110-2.4A1.2 1.2 0 0116 11z"/></svg>',st:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16z"/></svg>',edit:'<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>',pr:'<svg viewBox="0 0 24 24"><path d="M19 8H5a3 3 0 00-3 3v6h4v4h12v-4h4v-6a3 3 0 00-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 110-2 1 1 0 010 2zM18 3H6v4h12V3z"/></svg>'};
 const stat=i=>{const r=rem(i);return r<=0?'<span class="tag t-ok">مسددة</span>':r<N(i.total)?'<span class="tag t-p">جزئي</span>':'<span class="tag t-no">غير مسددة</span>'};
 /* HOME */
 V.home={t:'الرئيسية',r(){const inv=D.invoices,sum=k=>inv.reduce((a,i)=>a+N(i[k]),0),ex=D.expenses.reduce((a,e)=>a+N(e.amount),0);
@@ -123,11 +142,11 @@ function backup(){const b=new Blob([JSON.stringify(D)],{type:'application/json'}
 function restore(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.customers||!x.invoices)throw 0;if(!confirm('سيتم استبدال كل البيانات الحالية. متابعة؟'))return;D=x;save();toast('تمت الاستعادة');route()}catch(e){toast('ملف غير صالح')}};r.readAsText(f)}
 /* CUSTOMERS */
 V.customers={t:'العملاء',r(){
- $('#app').innerHTML=`<div class="card"><label>🔍 بحث (اسم / هاتف / عنوان / كود)</label><input id="q" placeholder="اكتب للبحث"><div class="note" id="cnt"></div><div class="row"><button class="g" onclick="location.hash='#/cedit/new'">+ عميل جديد</button><button class="s" onclick="$('#imf').click()">⬆ استيراد عملاء</button></div><input type="file" id="imf" style="display:none" accept=".csv,.txt,.json"><div class="note">الاستيراد: ملف نصي، كل سطر: الاسم,الهاتف,العنوان (أو ملف JSON)</div></div><div class="card"><div class="wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>المتبقي</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+ $('#app').innerHTML=`<div class="card"><label>🔍 بحث (اسم / هاتف / عنوان / كود)</label><input id="q" placeholder="اكتب للبحث"><div class="note" id="cnt"></div><div class="row"><button class="g" onclick="location.hash='#/cedit/new'">+ عميل جديد</button><button class="s" onclick="$('#imf').click()">⬆ استيراد عملاء</button></div><input type="file" id="imf" style="display:none" accept=".csv,.txt,.json"><div class="note">الاستيراد: ملف نصي، كل سطر: الاسم,الهاتف,العنوان (أو ملف JSON)</div></div><div id="tb" class="list"></div>`;
  const draw=()=>{const q=$('#q').value.trim().toLowerCase();const dupP={};D.customers.forEach(c=>{if(c.phone)dupP[c.phone]=(dupP[c.phone]||0)+1});
   const dupN={};D.customers.forEach(c=>dupN[c.name]=(dupN[c.name]||0)+1);
   let l=D.customers.filter(c=>!q||(c.name+' '+c.phone+' '+c.addr+' '+c.code).toLowerCase().includes(q));$('#cnt').textContent='النتائج: '+l.length;
-  $('#tb').innerHTML=l.slice(0,60).map(c=>{const r=custRem(c.code);const wa=waNum(c.phone);return `<tr><td style="text-align:right"><a href="#/cedit/${c.code}">${esc(c.name)}</a>${(dupP[c.phone]>1||dupN[c.name]>1)?' ⚠':''}</td><td>${esc(c.phone)}</td><td>${esc(c.addr)}</td><td class="${r>0?'neg':''}">${fm(r)}</td><td style="white-space:nowrap">${c.phone?`<a href="tel:+${wa}">📞</a> <a href="https://wa.me/${wa}" target="_blank">💬</a> `:''}<a href="#/statement/${c.code}">📄</a></td></tr>`}).join('')+(l.length>60?'<tr><td colspan="5" class="note">يُعرض أول 60، ضيّق البحث</td></tr>':'')};
+  $('#tb').innerHTML=l.slice(0,60).map(c=>{const r=custRem(c.code);const wa=waNum(c.phone);return `<div class="ci"><div class="top"><div><a class="nm" href="#/cedit/${c.code}">${esc(c.name)}</a>${(dupP[c.phone]>1||dupN[c.name]>1)?' ⚠':''}<div class="sub">📍 ${esc(c.addr)||'—'} &nbsp; ${esc(c.phone)}</div></div><span class="chip ${r>0?'d':''}">${r>0?'المتبقي ':'مسدد '}${r>0?fm(r):''}</span></div><div class="acts">${c.phone?`<a class="ab call" href="tel:+${wa}" aria-label="اتصال">${IC.call}</a><a class="ab wa" href="https://wa.me/${wa}" target="_blank" aria-label="واتساب">${IC.wa}</a>`:''}<a class="ab st" href="#/statement/${c.code}" aria-label="كشف الحساب">${IC.st}</a><a class="ab edit" href="#/cedit/${c.code}" aria-label="تعديل">${IC.edit}</a></div></div>`}).join('')+(l.length>60?'<div class="note" style="text-align:center">يُعرض أول 60، ضيّق البحث</div>':'')};
  $('#imf').onchange=e=>importCust(e.target.files[0]);
  $('#q').oninput=draw;draw()}};
 function importCust(f){if(!f)return;const r=new FileReader();r.onload=()=>{let rows=[];const t=r.result.replace(/^\ufeff/,'').trim();
@@ -144,7 +163,7 @@ V.cedit={t:'بيانات العميل',r([code]){const isNew=code==='new';const 
 V.invoices={t:'الفواتير',r(){
  $('#app').innerHTML=periodUI()+`<datalist id="cl">${custOptions()}</datalist><div class="card noprint"><h2>فاتورة جديدة</h2><div class="grid"><div><label>التاريخ</label><input type="date" id="d" value="${today()}"></div><div><label>العميل (اكتب للاختيار)</label><input id="c" list="cl" placeholder="اسم العميل"></div>
  <div><label>إجمالي الفاتورة</label><input id="t" type="number" inputmode="decimal"></div><div><label>تحصيل نقدي</label><input id="ca" type="number" inputmode="decimal"></div><div><label>تحصيل كاش (محفظة)</label><input id="w" type="number" inputmode="decimal"></div><div><label>خصم</label><input id="ds" type="number" inputmode="decimal"></div></div>
- <div class="note" id="rm">المتبقي: 0</div><div class="row"><button class="g" id="add">+ حفظ الفاتورة</button></div></div><div id="kp"></div><div class="card"><label>بحث في الفواتير (عميل / رقم)</label><input id="q"><div class="wrap" style="margin-top:8px"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>نقدي</th><th>كاش</th><th>خصم</th><th>المتبقي</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+ <div class="note" id="rm">المتبقي: 0</div><div class="row"><button class="g" id="add">+ حفظ الفاتورة</button></div></div><div id="kp"></div><div class="card"><label>بحث في الفواتير (عميل / رقم)</label><input id="q"></div><div id="tb" class="list"></div>`;
  const calc=()=>{$('#rm').textContent='المتبقي: '+fm(N($('#t').value)-N($('#ca').value)-N($('#w').value)-N($('#ds').value))};['t','ca','w','ds'].forEach(i=>$('#'+i).oninput=calc);
  $('#add').onclick=()=>{const c=resolveCust($('#c').value);if(!c)return toast('اختر العميل من القائمة (اسم مكرر؟ اختر "الاسم — الكود")');const t=N($('#t').value);if(!t)return toast('اكتب إجمالي الفاتورة');const d=$('#d').value;if(!d)return toast('اكتب التاريخ');
   const x={id:Date.now()+'',no:'INV-'+String(++D.seq).padStart(5,'0'),date:d,cust:c.code,total:t,cash:N($('#ca').value),wallet:N($('#w').value),disc:N($('#ds').value)};
@@ -153,7 +172,7 @@ V.invoices={t:'الفواتير',r(){
   const out=all.length-inn.length;
   $('#kp').innerHTML=`<div class="grid"><div class="kpi"><span>عدد الفواتير</span><b>${inn.length}</b></div><div class="kpi"><span>الإجمالي</span><b>${fm(s('total'))}</b></div><div class="kpi g"><span>نقدي</span><b>${fm(s('cash'))}</b></div><div class="kpi g"><span>كاش</span><b>${fm(s('wallet'))}</b></div><div class="kpi"><span>خصومات</span><b>${fm(s('disc'))}</b></div><div class="kpi r"><span>المتبقي</span><b>${fm(inn.reduce((a,i)=>a+rem(i),0))}</b></div></div><div class="note" style="margin:8px 0">${out?'⚠ '+out+' فاتورة خارج الفترة المختارة (قيمتها '+fm(all.reduce((a,i)=>a+N(i.total),0)-s('total'))+') — راجع التواريخ':'✔ كل الفواتير داخل الفترة'}</div>`;
   const l=all.filter(i=>(!q||(cname(i.cust)+i.no).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.no.localeCompare(a.no));
-  $('#tb').innerHTML=l.slice(0,150).map(i=>`<tr class="${inR(i.date,r)?'':'bad'}"><td>${i.no}</td><td>${fd(i.date)}</td><td style="text-align:right">${esc(cname(i.cust))}</td><td>${fm(i.total)}</td><td>${fm(i.cash)}</td><td>${fm(i.wallet)}</td><td>${fm(i.disc)}</td><td>${fm(rem(i))}</td><td>${stat(i)}</td><td style="white-space:nowrap"><a href="#/print/${i.id}">🖨</a> <a href="#/iedit/${i.id}">✏️</a></td></tr>`).join('')+(l.length>150?'<tr><td colspan="10" class="note">يُعرض أحدث 150، استخدم البحث</td></tr>':'')};
+  $('#tb').innerHTML=l.slice(0,150).map(i=>{const c=cust(i.cust)||{};const wa=waNum(c.phone);const msg=encodeURIComponent('فاتورة رقم '+i.no+' بتاريخ '+fd(i.date)+'\nالإجمالي: '+fm(i.total)+'\nالمتبقي: '+fm(rem(i)));return `<div class="ci ${inR(i.date,r)?'':'bad'}"><div class="top"><div><a class="nm" href="#/iedit/${i.id}">${esc(cname(i.cust))}</a><div class="sub">${i.no} &nbsp;•&nbsp; ${fd(i.date)}</div></div>${stat(i)}</div><div class="amts"><div>الإجمالي<b>${fm(i.total)}</b></div><div>نقدي<b>${fm(i.cash)}</b></div><div>كاش<b>${fm(i.wallet)}</b></div><div>المتبقي<b style="color:${rem(i)>0?'#c0392b':'#17784d'}">${fm(rem(i))}</b></div></div>${N(i.disc)?`<div class="sub">خصم: ${fm(i.disc)}</div>`:''}<div class="acts"><a class="ab pr" href="#/print/${i.id}" aria-label="طباعة">${IC.pr}</a><a class="ab edit" href="#/iedit/${i.id}" aria-label="تعديل">${IC.edit}</a>${wa?`<a class="ab wa" target="_blank" href="https://wa.me/${wa}?text=${msg}" aria-label="واتساب">${IC.wa}</a>`:''}<a class="ab st" href="#/statement/${i.cust}" aria-label="كشف الحساب">${IC.st}</a></div></div>`}).join('')+(l.length>150?'<div class="note" style="text-align:center">يُعرض أحدث 150، استخدم البحث</div>':'')};
  bindPeriod(()=>{V.invoices.r();});$('#q').oninput=draw;draw()}};
 V.iedit={t:'تعديل فاتورة',r([id]){const i=D.invoices.find(x=>x.id===id);if(!i){location.hash='#/invoices';return}
  $('#app').innerHTML=`<datalist id="cl">${custOptions()}</datalist><div class="card"><div class="note">${i.no}</div><div class="grid"><div><label>التاريخ</label><input type="date" id="d" value="${i.date}"></div><div><label>العميل</label><input id="c" list="cl" value="${esc(label_(cust(i.cust)||{name:'',code:''}))}"></div>
