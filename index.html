@@ -239,16 +239,16 @@ V.safe={t:'الخزنة',r(){$('#app').innerHTML=periodUI()+'<div id="o"></div>'
 V.counter={t:'عداد العملة',r(){
  $('#app').innerHTML=`<div class="card"><h2>عدّة جديدة</h2><label>التاريخ</label><input type="date" id="d" value="${today()}"><div class="grid">${DEN.map(d=>`<div><label>فئة ${d}</label><input type="number" inputmode="numeric" class="dn" data-d="${d}" placeholder="العدد"></div>`).join('')}</div><label>ملاحظة</label><input id="nt">
  <div class="kpi" style="margin-top:10px"><span>الإجمالي</span><b id="tt">0</b></div><div class="note" id="df"></div><div class="row"><button class="g" id="ps">ترحيل إلى الخزنة</button></div></div>
- <div class="card"><h2>السجل (المقارنة بتحصيل النظام النقدي لنفس اليوم)</h2><div class="wrap"><table><thead><tr><th>التاريخ</th><th>المعدود</th><th>التحصيل</th><th>الفرق</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
- const cashDay=d=>colSum('cash',x=>x===d);
+ <div class="card"><h2>السجل (المعدود مقابل التحصيل النقدي ناقص مصروفات نفس اليوم)</h2><div class="wrap"><table><thead><tr><th>التاريخ</th><th>المعدود</th><th>المتوقع (تحصيل − مصروفات)</th><th>الفرق</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+ const cashDay=d=>colSum('cash',x=>x===d),expDay=d=>D.expenses.filter(e=>e.date===d).reduce((a,e)=>a+N(e.amount),0),netDay=d=>cashDay(d)-expDay(d);
  const cur=()=>{const o={};document.querySelectorAll('.dn').forEach(e=>o[e.dataset.d]=N(e.value));return o};
- const upd=()=>{const t=cTotal({d:cur()});$('#tt').textContent=fm(t);const cd=cashDay($('#d').value);$('#df').textContent='تحصيل النظام النقدي لهذا اليوم: '+fm(cd)+' | الفرق: '+fm(t-cd)};
+ const upd=()=>{const t=cTotal({d:cur()});$('#tt').textContent=fm(t);const dd=$('#d').value,cd=cashDay(dd),ed=expDay(dd),nd=cd-ed;$('#df').textContent='تحصيل نقدي '+fm(cd)+' − مصروفات '+fm(ed)+' = المتوقع في الدرج '+fm(nd)+' | الفرق: '+fm(t-nd)};
  document.querySelectorAll('.dn').forEach(e=>e.oninput=upd);$('#d').onchange=upd;
  $('#ps').onclick=()=>{const d=$('#d').value,o=cur();if(!d)return toast('التاريخ');if(!cTotal({d:o}))return toast('أدخل أعداد الأوراق');D.counts.push({id:Date.now()+'',date:d,d:o,note:$('#nt').value});save();toast('تم الترحيل');V.counter.r()};
  const day=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
  const byDay={};D.counts.forEach(c=>{(byDay[c.date]=byDay[c.date]||[]).push(c)});
- $('#tb').innerHTML=D.counts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const t=cTotal(c),cd=cashDay(c.date),df=t-cd;const last=byDay[c.date][byDay[c.date].length-1]===c;
-  return `<tr><td>${fd(c.date)}<br><span class="note">${day[new Date(c.date+'T00:00:00').getDay()]}</span></td><td>${fm(t)}</td><td>${last?fm(cd):'—'}</td><td class="${df<0?'neg':'pos'}">${last?fm(df):'—'}</td><td>${last?(df===0?'مطابق ✔':df<0?'عجز':'زيادة'):'عدّة سابقة'}</td><td><button class="r sm" data-x="${c.id}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="6">لا توجد عدّات</td></tr>';
+ $('#tb').innerHTML=D.counts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>{const t=cTotal(c),cd=cashDay(c.date),ed=expDay(c.date),nd=cd-ed,df=t-nd;const last=byDay[c.date][byDay[c.date].length-1]===c;
+  return `<tr><td>${fd(c.date)}<br><span class="note">${day[new Date(c.date+'T00:00:00').getDay()]}</span></td><td>${fm(t)}</td><td>${last?fm(nd)+'<br><span class="note">'+fm(cd)+' − '+fm(ed)+'</span>':'—'}</td><td class="${df<0?'neg':'pos'}">${last?fm(df):'—'}</td><td>${last?(df===0?'مطابق ✔':df<0?'عجز':'زيادة'):'عدّة سابقة'}</td><td><button class="r sm" data-x="${c.id}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="6">لا توجد عدّات</td></tr>';
  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('حذف العدّة؟')){D.counts=D.counts.filter(c=>c.id!==b.dataset.x);save();V.counter.r()}});
  const mo=today().slice(0,7),yr=today().slice(0,4);
  const sumC=f=>cntSum(f);
